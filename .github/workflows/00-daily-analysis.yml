@@ -1,11 +1,12 @@
 name: 每日股票分析
 
 on:
-  # 定时触发 - 每天北京时间 18:00 (UTC 10:00)
-  schedule:
-    - cron: '0 11 * * 1-5'     # 周一到周五，UTC 11:00 = 北京时间 19:00（DeepSeek 谷时半价）
-  
-  # 手动触发
+  # 定时触发已关闭 —— 改用 WorkBuddy 每晚 19:00 精确触发（GitHub 免费版 cron 漂移严重）
+  # 如需恢复 GitHub 自带定时，取消下面两行注释即可（注意：可能与 WorkBuddy 触发重复）：
+  # schedule:
+  #   - cron: '0 11 * * 1-5'   # 周一到周五 19:00（北京时间）
+
+  # 手动触发（WorkBuddy 定时任务通过 API 调用此入口）
   workflow_dispatch:
     inputs:
       mode:
